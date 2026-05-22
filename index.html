@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sober Days</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">Sober Time Tracker</p>
+        <h1>Quiet progress. Real count.</h1>
+        <p class="hero-copy">
+          Track sober streak, see day count, mark milestones. Data stays on this
+          device.
+        </p>
+      </section>
+
+      <section class="panel setup-panel">
+        <div class="panel-head">
+          <h2>Start Point</h2>
+          <p>Set moment streak began.</p>
+        </div>
+
+        <form id="tracker-form" class="tracker-form">
+          <label>
+            <span>Start date</span>
+            <input id="start-date" name="startDate" type="date" required />
+          </label>
+
+          <label>
+            <span>Start time</span>
+            <input id="start-time" name="startTime" type="time" required />
+          </label>
+
+          <label>
+            <span>Why this matters</span>
+            <input
+              id="tracker-note"
+              name="trackerNote"
+              type="text"
+              maxlength="80"
+              placeholder="Clear mind, health, family"
+            />
+          </label>
+
+          <button type="submit">Save streak</button>
+        </form>
+      </section>
+
+      <section class="stats-grid">
+        <article class="panel stat-card primary">
+          <p class="stat-label">Days sober</p>
+          <p class="stat-value" id="days-count">0</p>
+          <p class="stat-foot" id="next-milestone">Next milestone: 1 day</p>
+        </article>
+
+        <article class="panel stat-card">
+          <p class="stat-label">Time passed</p>
+          <p class="stat-value smaller" id="time-passed">0 days</p>
+          <p class="stat-foot" id="start-summary">Set start point to begin</p>
+        </article>
+
+        <article class="panel stat-card">
+          <p class="stat-label">Focus</p>
+          <p class="stat-value smaller" id="focus-note">No note saved</p>
+          <p class="stat-foot">One day at time.</p>
+        </article>
+      </section>
+
+      <section class="panel milestones-panel">
+        <div class="panel-head">
+          <h2>Milestones</h2>
+          <p>Small wins stack into big change.</p>
+        </div>
+        <div id="milestones" class="milestone-grid"></div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

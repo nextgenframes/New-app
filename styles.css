@@ -1,0 +1,270 @@
+:root {
+  --bg: #090a0c;
+  --bg-soft: #12151a;
+  --panel: rgba(18, 21, 26, 0.92);
+  --line: rgba(255, 255, 255, 0.08);
+  --text: #f5f7fa;
+  --muted: #9ca4af;
+  --accent: #7be0b8;
+  --accent-soft: rgba(123, 224, 184, 0.12);
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Manrope", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, rgba(123, 224, 184, 0.12), transparent 28%),
+    linear-gradient(180deg, #101317 0%, var(--bg) 45%, #050607 100%);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.7), transparent);
+  pointer-events: none;
+}
+
+.app-shell {
+  width: min(1100px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 56px 0 80px;
+}
+
+.hero {
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 6vw, 4.8rem);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  max-width: 8ch;
+}
+
+.hero-copy {
+  max-width: 540px;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-top: 16px;
+}
+
+.panel {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 22px;
+}
+
+.panel-head h2,
+.panel-head p {
+  margin: 0;
+}
+
+.panel-head p {
+  color: var(--muted);
+}
+
+.setup-panel {
+  padding: 24px;
+  margin-bottom: 22px;
+}
+
+.tracker-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.tracker-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.tracker-form input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  color: var(--text);
+  font: inherit;
+}
+
+.tracker-form input:focus {
+  outline: 2px solid rgba(123, 224, 184, 0.25);
+  border-color: rgba(123, 224, 184, 0.4);
+}
+
+.tracker-form button {
+  align-self: end;
+  border: 0;
+  border-radius: 16px;
+  padding: 14px 18px;
+  background: var(--accent);
+  color: #07120d;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.tracker-form button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 16px 28px rgba(123, 224, 184, 0.18);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.stat-card {
+  padding: 24px;
+  overflow: hidden;
+}
+
+.stat-card.primary {
+  background:
+    linear-gradient(140deg, rgba(123, 224, 184, 0.14), transparent 40%),
+    var(--panel);
+}
+
+.stat-label {
+  margin: 0 0 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.stat-value {
+  margin: 0;
+  font-size: clamp(3.8rem, 7vw, 6rem);
+  font-weight: 800;
+  letter-spacing: -0.06em;
+}
+
+.stat-value.smaller {
+  font-size: clamp(1.45rem, 2.8vw, 2.2rem);
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+.stat-foot {
+  margin: 12px 0 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.milestones-panel {
+  padding: 24px;
+}
+
+.milestone-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+}
+
+.milestone-card {
+  padding: 18px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.milestone-card:hover {
+  transform: translateY(-2px);
+}
+
+.milestone-card.done {
+  border-color: rgba(123, 224, 184, 0.4);
+  background: var(--accent-soft);
+}
+
+.milestone-day {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.milestone-status,
+.milestone-caption {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.milestone-status.done {
+  color: var(--accent);
+}
+
+@media (max-width: 860px) {
+  .tracker-form,
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-head {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-shell {
+    width: min(100% - 20px, 1100px);
+    padding-top: 28px;
+  }
+
+  .setup-panel,
+  .stat-card,
+  .milestones-panel {
+    padding: 18px;
+    border-radius: 22px;
+  }
+
+  .tracker-form input,
+  .tracker-form button {
+    border-radius: 14px;
+  }
+}
